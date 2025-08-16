@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsbsy,amssymb,verbatim,fullpage,ifthen,graphicx,bm,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\newcommand{\mfile}[1]  {{\small \verbatiminput{./#1}}} % Jeff Fessler, input matlab file
+\newcommand{\tmop}[1]{\ensuremath{\operatorname{#1}}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\minimize}{\operatorname*{minimize\ }}
+\newcommand{\maximize}{\operatorname*{maximize}}
+
+%\newcommand{\mfile}[1]  {{\small \verbatiminput{./#1}}} 
+\newcommand{\mtx}[1]{\mathbf{#1}}
+\newcommand{\vct}[1]{\mathbf{#1}}
+\def \lg       {\langle}
+\def \rg       {\rangle}
+\def \mA {\mtx{A}}
+\def \mC {\mtx{C}}
+\def \mI {\mtx{I}}
+\def \mU {\mtx{U}}
+\def \mS {\mtx{S}}
+\def \mV {\mtx{V}}
+\def \mW {\mtx{W}}
+\def \mLambda {\mtx{\Lambda}}
+\def \mX {\mtx{X}}
+\def \mY {\mtx{Y}}
+\def \mZ {\mtx{Z}}
+\def \zero     {\mathbf{0}}
+\def \vzero    {\vct{0}}
+\def \vone    {\vct{1}}
+\def \vu {\vct{u}}
+\def \vv {\vct{v}}
+\def \vx {\vct{x}}
+\def \vy {\vct{y}}
+\def \vz {\vct{z}}
+\def \vphi {\vct{\phi}}
+\def \vmu {\vct{\mu}}
+\def \R {\mathbb{R}}
+
+
+\usepackage{xspace}
+
+\makeatletter
+\DeclareRobustCommand\onedot{\futurelet\@let@token\@onedot}
+\def\@onedot{\ifx\@let@token.\else.\null\fi\xspace}
+
+\def\eg{\emph{e.g}\onedot} \def\Eg{\emph{E.g}\onedot}
+\def\ie{\emph{i.e}\onedot} \def\Ie{\emph{I.e}\onedot}
+\def\cf{\emph{c.f}\onedot} \def\Cf{\emph{C.f}\onedot}
+\def\etc{\emph{etc}\onedot} \def\vs{\emph{vs}\onedot}
+\def\wrt{w.r.t\onedot} \def\dof{d.o.f\onedot}
+\def\etal{\emph{et al}\onedot} \def\st{\emph{s.t}\onedot}
+\pagestyle{plain}
+
+\title{{\bf Homework Set 1, CPSC 8810 Optimization}}
+\author{\Large\underline{LastName, FirstName}}
+\date{\textbf{\Large\textcolor{red}{Due 10/15/2024, 11:59PM EST}}}
+
+\begin{document}
+\maketitle
+
+\section*{Convex Set}
+Show that set $\{x\in\R^2_- \ | \ x_1x_2\ge1\}$ is convex. Moreover, show  $\{x\in\R^n_+\ | \ \prod_{i=1}^{n}x_i\ge1\}$ is convex.
+\newpage
+
+\section*{Convex Function}
+Show that $f(X)=trace(X^{-1})$ is convex on $dom f=S^n_{++}$.
+\newpage
+
+\section*{Duality}
+Consider the following quadratic function
+\begin{equation}
+	\minimize x^TQx \ \st \ x_i^2=1, \ i=1,2,\dots,n
+\end{equation}
+\begin{itemize}
+	\item Derive the dual problem.
+	\item Derive the dual problem of the dual problem.
+\end{itemize}
+\newpage
+
+\section*{Conjugate Function}
+Find the conjugate and bi-conjugate (conjugate of conjugate) of the  function $f=||x|-1|$ with $dom f=[-2,2]$.
+\newpage
+
+
+\section*{Frank-Wolfe and KKT for Constraint Least Squares}
+Consider the following optimization problem
+\begin{equation}
+\minimize \|Ax-y\|^2_2 \ \st \ \|x\|_2^2\le\alpha,
+\end{equation}
+where $A$ is a tall matrix and full column rank and $\alpha>0$.
+\begin{itemize}
+	\item Show that function $f(\lambda)=\|(A^TA+\lambda\textbf{I})^{-1}A^Ty\|_2^2-\alpha$ is a strictly decreasing function with respect to $\lambda$.
+	\item Solve the problem by forming the Lagrangian, solving with KKT conditions. You are expected to write a function where it outputs optimal solution by accepting various $\alpha$'s.
+	\item Solve the problem by implementing Frank-Wolfe method, where the stepsize $t_k=\frac{2}{k+2}$ and compare the result with above solution.
+	\item Solve the problem by Frank-Wolfe method, where the stepsize $t_k=\arg\min\limits_{\gamma\in[0,1]} f(x_k+\gamma(s_k-x_k))$ where $s_k\in\arg\max\limits_{\|p\|^2_2\le\alpha}\langle-\nabla f(x_k),p\rangle$ and compare with the above two solutions.
+\end{itemize}
+\end{document}

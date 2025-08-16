@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsbsy,amssymb,verbatim,fullpage,ifthen,graphicx,bm,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\newcommand{\mfile}[1]  {{\small \verbatiminput{./#1}}} % Jeff Fessler, input matlab file
+\newcommand{\tmop}[1]{\ensuremath{\operatorname{#1}}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\minimize}{\operatorname*{minimize\ }}
+\newcommand{\maximize}{\operatorname*{maximize}}
+
+\newcommand{\mtx}[1]{\mathbf{#1}}
+\newcommand{\vct}[1]{\mathbf{#1}}
+\def \lg       {\langle}
+\def \rg       {\rangle}
+\def \mA {\mtx{A}}
+\def \mC {\mtx{C}}
+\def \mI {\mtx{I}}
+\def \mU {\mtx{U}}
+\def \mS {\mtx{S}}
+\def \mQ {\mtx{Q}}
+\def \mV {\mtx{V}}
+\def \mW {\mtx{W}}
+\def \mLambda {\mtx{\Lambda}}
+\def \mX {\mtx{X}}
+\def \mY {\mtx{Y}}
+\def \mZ {\mtx{Z}}
+\def \zero     {\mathbf{0}}
+\def \vzero    {\vct{0}}
+\def \vone    {\vct{1}}
+\def \vu {\vct{u}}
+\def \vb {\vct{b}}
+\def \va {\vct{a}}
+\def \vv {\vct{v}}
+\def \vx {\vct{x}}
+\def \vy {\vct{y}}
+\def \vz {\vct{z}}
+\def \vphi {\vct{\phi}}
+\def \vmu {\vct{\mu}}
+\def \R {\mathbb{R}}
+
+
+\usepackage{xspace}
+
+\makeatletter
+\DeclareRobustCommand\onedot{\futurelet\@let@token\@onedot}
+\def\@onedot{\ifx\@let@token.\else.\null\fi\xspace}
+
+\def\eg{\emph{e.g}\onedot} \def\Eg{\emph{E.g}\onedot}
+\def\ie{\emph{i.e}\onedot} \def\Ie{\emph{I.e}\onedot}
+\def\cf{\emph{c.f}\onedot} \def\Cf{\emph{C.f}\onedot}
+\def\etc{\emph{etc}\onedot} \def\vs{\emph{vs}\onedot}
+\def\wrt{w.r.t\onedot} \def\dof{d.o.f\onedot}
+\def\etal{\emph{et al}\onedot} \def\st{\emph{s.t}\onedot}
+\pagestyle{plain}
+
+\title{{\bf Homework Set 2, CPSC 8810 Optimization}}
+\author{\Large\underline{LastName, FirstName}}
+\date{\textbf{\Large\textcolor{red}{Due 11/11/2024, 11:59PM EST}}}
+
+\begin{document}
+\maketitle
+
+\section*{Polar Set}
+Given a set $\mathcal{C}\in\R^n$, its polar set is $\mathcal{C}^\circ=\{y:x^Ty\le1 \ \text{for all} \ x\in \mathcal{C}\}$.
+\begin{itemize}
+	\item Prove that $\mathcal{C}^\circ$ is convex set.
+	\item Let $\mathcal{C}=\{(r\cos(\theta),r\sin(\theta)):0\le\theta\le\frac{3}{2}\pi,0\le r\le2\}\subset\R^2$
+	\begin{itemize}
+		\item Find and describe the polar set $\mathcal{C}^\circ$.
+		\item Find and describe the bi-polar set $\mathcal{C}^{\circ\circ}$, which is the polar set of $\mathcal{C}^\circ$.
+		\item What's the relationship between $\mathcal{C}$ and $\mathcal{C}^{\circ\circ}$?
+	\end{itemize}
+\end{itemize}
+\newpage
+
+\section*{Subgradient and Conjugate}
+\begin{itemize}
+	\item Consider $f(\mX)=\lambda_{max}(\mX)$ where $\mX$ is symmetric. Let $\vv$ be a normalized eigenvector of $\mX$ ($\|\vv\|_2=1$) associated with the maximum eigenvalue of $\mX$, show $\vv\vv^T\in\partial f(\mX)$.
+	\item Derive the conjugate of max function: $f(\vx)=\max_{i=1,\dots,n} \vx_i$ on $\R^n$.
+\end{itemize}
+\newpage
+
+\section*{Logistic regression}
+We consider regularized logistic regression model:
+\begin{equation}
+	\min_\beta \sum_{i=1}^{m}\ln(1+e^{\langle\beta,\vx_i\rangle})-y_i\langle\beta,\vx_i\rangle +\lambda \|\beta\|_1
+\end{equation}
+\begin{itemize}
+	\item Show the above objective is convex and $L$-Lipschitz continuous gradient and determine $L$.
+	\item Implement proximal gradient method to optimize $\beta$ where the stepsize is set to be $1/L$.
+	\item Implement Fast Iterative Shrinkage-Thresholding (FISTA) with constant stepsize  \href{https://www.ceremade.dauphine.fr/~carlier/FISTA}{this paper}. 
+	\item Change the objective with $\ell_0$-norm regularization term, implement proximal gradient with constant stepsize $1/L$ again and plot the objective changes with update.
+	
+\end{itemize}
+\newpage
+
+\section*{Subgradient Method for SVM}
+Let $f$ be $\alpha$-strongly convex and let $\vx_{1},\dots,\vx_t$ be the iterates of subgradient method applied to $f$ with stepsize $\eta_t=\frac{2}{\alpha(t+1)}$, then we have $$f(\frac{1}{t}\sum_{s=1}^{t}\frac{2s}{t+1}\vx_s)-f(\vx^*)\le\frac{2G^2}{\alpha(t+1)},$$ where $G$ is the upper bound of the norm of gradient at each iteration. Now we consider using the above conclusion on \textit{soft margin SVM} which formulates the objective as $$\min_\vx\biggl\{\frac{\lambda}{n}\sum_{i\in[n]}loss_{\mA_i,\vb_i}(\vx)+\frac{1}{2}\|\vx\|_2^2\biggr\},$$ where $loss_{\va,b}(\vx)=\max\{0,1-b\langle\vx,\va\rangle\}$.
+\begin{itemize}
+	\item Randomly generate 100 samples $\mA\in\R^{50\times 100}$ where $\mA_i (i\in[100])$ denotes a sample in $\R^{50}$ and $\vb\in\R^{100}$ with $\vb_i\in\{1,-1\}$.
+	\item Show the loss function above is 1-strongly convex but non-smooth.
+	\item Implement the subgradient method and show the objective changes with update. 
+\end{itemize}
+\newpage
+
+
+\section*{Moreau Decomposition}
+Given function $f$, the proximal mapping of $f$ is the operator given by
+\begin{equation}
+	prox_f(\vx)=\arg\min_\vu f(\vu)+\frac{1}{2}\|\vu-\vx\|_2^2
+\end{equation}
+\begin{itemize}
+	\item Derive the conjugate function of $f(\vu)=\frac{1}{2}\vu^T\mQ\vu$ where $\mQ$ is SPD.
+	\item Let $f$ is the one defined above, show the explicit formulation of $prox_f(\vx)$.
+	\item  Let $f$ is the one defined above, show the explicit formulation of $prox_{f^*}(\vx)$, where $f^*$ denotes the conjugate function of $f$.
+	\item Show that for the above setting, $prox_f(\vx)+prox_{f^*}(\vx)=\vx$.
+	\item Show that for any convex and closed $f$, always we have $prox_f(\vx)+prox_{f^*}(\vx)=\vx$.
+	\item Show that for any convex and closed $f$, and $\lambda>0$, then $prox_{\lambda f}(\vx)+\lambda prox_{\frac{f^*}{\lambda}}(\vx/\lambda)=\vx$.
+\end{itemize}
+\end{document}
